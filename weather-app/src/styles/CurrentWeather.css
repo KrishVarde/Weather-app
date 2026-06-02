@@ -1,0 +1,152 @@
+/* styles/CurrentWeather.css */
+
+.current-weather-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  padding: 2rem;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle top highlight stripe */
+.current-weather-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(79, 195, 247, 0.6), transparent);
+}
+
+/* ─── City info ─── */
+.city-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.city-name {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #f0f4ff;
+  line-height: 1.2;
+}
+
+.city-country {
+  font-size: 0.9rem;
+  color: #94a3b8;
+  font-weight: 400;
+}
+
+.date-time {
+  font-size: 0.82rem;
+  color: #64748b;
+  font-family: "DM Mono", monospace;
+  margin-top: 0.3rem;
+}
+
+/* ─── Temperature section ─── */
+.temp-section {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.weather-emoji {
+  font-size: 4.5rem;
+  line-height: 1;
+  /* slight drop shadow for depth */
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4));
+}
+
+.temp-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.temperature {
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: #f0f4ff;
+  line-height: 1;
+  letter-spacing: -2px;
+}
+
+.feels-like {
+  font-size: 0.88rem;
+  color: #94a3b8;
+  margin-top: 0.35rem;
+}
+
+/* ─── Condition label ─── */
+.weather-condition {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #4fc3f7;
+  letter-spacing: 0.02em;
+}
+
+/* ─── Stats row ─── */
+.weather-stats {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.stat-icon {
+  font-size: 1.5rem;
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.stat-value {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #f0f4ff;
+  font-family: "DM Mono", monospace;
+}
+
+.stat-divider {
+  width: 1px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 480px) {
+  .current-weather-card {
+    padding: 1.5rem;
+  }
+
+  .temperature {
+    font-size: 2.8rem;
+  }
+
+  .weather-emoji {
+    font-size: 3.5rem;
+  }
+
+  .city-name {
+    font-size: 1.3rem;
+  }
+}
